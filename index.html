@@ -7,130 +7,131 @@
 <meta name="description" content="Potion Belt is a Minecraft Java mod: belts and bandoliers that hold your potions, a potion wheel, hotkeys, an alchemy bench and the belt visible on your character. Made in Brazil.">
 <meta property="og:title" content="Potion Belt: Minecraft mod">
 <meta property="og:description" content="Belts and bandoliers for your potions, a potion wheel, hotkeys and an alchemy bench. Made in Brazil.">
-<meta property="og:image" content="https://joao-pedro-caristeo.github.io/potion-belt-site/assets/og.jpg">
-<meta property="og:type" content="website">
+<meta property="og:image" content="https://the-steel-soul.github.io/potion-belt/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/potion-belt/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
-<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt-BR" href="?lang=pt"><link rel="alternate" hreflang="es" href="?lang=es">
-<link rel="alternate" hreflang="zh-CN" href="?lang=zh"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ja" href="?lang=ja">
+<link rel="canonical" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/potion-belt/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/potion-belt/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/potion-belt/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/potion-belt/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/potion-belt/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/potion-belt/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/potion-belt/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/potion-belt/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
+<nav class="top" aria-label="Sections">
   <div class="wrap top-in">
-    <a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="36" height="36"><span>Potion Belt</span></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#features" data-i18n="nav_features"></a><a href="#demo" data-i18n="nav_demo"></a><a href="#wheel" data-i18n="nav_wheel"></a>
-      <a href="#bench" data-i18n="nav_bench"></a><a href="#items" data-i18n="nav_items"></a><a href="#recipes" data-i18n="nav_recipes"></a>
-      <a href="#mechanics" data-i18n="nav_mech"></a><a href="#config" data-i18n="nav_config"></a><a href="#versions" data-i18n="nav_versions"></a>
-      <a href="#support" data-i18n="nav_support"></a>
-    </nav>
-    <div class="top-actions">
-      <label class="lang"><span class="sr" data-i18n="lang"></span><select id="langSel" aria-label="Language"></select></label>
-      <a class="btn gold donate-link" hidden data-i18n="donate" target="_blank" rel="noopener"></a>
-      <a class="btn cf-link" data-i18n="download" target="_blank" rel="noopener"></a>
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">Features</a><a href="#demo" data-i18n="nav_demo">Try it</a><a href="#wheel" data-i18n="nav_wheel">Wheel &amp; HUD</a>
+      <a href="#bench" data-i18n="nav_bench">Bench</a><a href="#items" data-i18n="nav_items">Items</a><a href="#recipes" data-i18n="nav_recipes">Recipes</a>
+      <a href="#mechanics" data-i18n="nav_mech">Mechanics</a><a href="#config" data-i18n="nav_config">Controls</a><a href="#versions" data-i18n="nav_versions">Versions</a>
+      <a href="#support" data-i18n="nav_support">Support</a>
     </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Made by a Brazilian</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
   </div>
-</header>
+</nav>
 
 <main id="top">
 <!-- HERO -->
-<section class="hero">
-  <div class="stars" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="kicker" data-i18n="hero_kicker"></p>
-      <h1>Potion Belt</h1>
-      <p class="lead" data-i18n="hero_lead"></p>
-      <div class="row">
-        <a class="btn big cf-link" data-i18n="cta_download" target="_blank" rel="noopener"></a>
-        <a class="btn big alt" href="#demo" data-i18n="cta_demo"></a>
-      </div>
-      <p class="made"><span class="flag" aria-hidden="true">🇧🇷</span> <span data-i18n="made_br"></span></p>
-      <dl class="stats">
-        <div><dt>3</dt><dd data-i18n="stat_tiers"></dd></div>
-        <div><dt>40</dt><dd data-i18n="stat_potions"></dd></div>
-        <div><dt>1.12.2 → 26.4</dt><dd data-i18n="stat_versions"></dd></div>
-      </dl>
+<header class="capa">
+  <div class="wrap">
+    <h1>Potion Belt</h1>
+    <p class="sub" data-i18n="hero_lead">Carry your potions on a belt or bandolier and drink them in a split second, with hotkeys or a radial wheel. Three tiers, a 2×1 alchemy bench, and the belt shows on your character with real potions hanging from it.</p>
+    <div class="row">
+      <a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">Download on CurseForge</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">Try it in your browser</a>
+      <a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">Support the creator</a>
     </div>
-    <div class="hero-stage"><canvas id="ovCanvas" width="640" height="720" aria-label="Character wearing the Grandmaster belt"></canvas></div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Made by a Brazilian</span></p>
+    <div class="hero-stage"><canvas id="ovCanvas" width="560" height="640" aria-label="Character wearing the Grandmaster belt"></canvas></div>
   </div>
-</section>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>3</dt><dd data-i18n="stat_tiers">tiers</dd></div>
+  <div><dt>40</dt><dd data-i18n="stat_potions">potions at most</dd></div>
+  <div><dt>1.12.2 → 26.4</dt><dd data-i18n="stat_versions">Minecraft versions</dd></div>
+</dl></div></div>
 
 <!-- FEATURES -->
 <section id="features" class="sec">
   <div class="wrap grid4">
-    <article class="feat reveal"><div class="ico"><img src="assets/img/grandmaster_alchemists_belt.png" alt=""></div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p><div class="keys"><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd></div></article>
-    <article class="feat reveal"><div class="ico"><canvas id="miniWheel" width="96" height="96"></canvas></div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p><div class="keys"><kbd>G</kbd></div></article>
-    <article class="feat reveal"><div class="ico"><img src="assets/img/v_brewing_stand.png" alt=""></div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p></article>
-    <article class="feat reveal"><div class="ico"><img src="assets/img/grandmaster_alchemists_bandolier.png" alt=""></div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/grandmaster_alchemists_belt.png" alt=""></div><h3 data-i18n="f1_t">Drink in a split second</h3><p data-i18n="f1_d">Each belt slot has its own key: Z, X, C, V and B. Press it and the potion is drunk or thrown straight from the belt.</p><div class="keys"><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="miniWheel" width="96" height="96"></canvas></div><h3 data-i18n="f2_t">Potion wheel</h3><p data-i18n="f2_d">Hold G, aim at a slice and let go. Works in combat and while sprinting.</p><div class="keys"><kbd>G</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/v_brewing_stand.png" alt=""></div><h3 data-i18n="f3_t">Advanced Alchemy Bench</h3><p data-i18n="f3_d">A 2×1 bench to load your belt. Each slot holds one kind of potion.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/grandmaster_alchemists_bandolier.png" alt=""></div><h3 data-i18n="f4_t">On your character</h3><p data-i18n="f4_d">Belt or bandolier, worn over armour, with every potion you carry hanging from it and swinging as you walk.</p></article>
   </div>
 </section>
 
 <!-- DEMO -->
 <section id="demo" class="sec dark">
   <div class="wrap">
-    <h2 data-i18n="demo_t"></h2>
-    <p class="lead2" data-i18n="demo_lead"></p>
+    <h2 data-i18n="demo_t">Try it</h2>
+    <p class="lead2" data-i18n="demo_lead">Same model as the mod: shaded leather strap, metal buckle, one ring per filled slot and the real potion hanging from it. Drag to rotate, scroll to zoom.</p>
     <div class="ctl">
-      <label><span data-i18n="ctl_item"></span> <select id="wKind"><option value="belt" data-i18n="opt_belt"></option><option value="band" data-i18n="opt_band"></option></select></label>
-      <label><span data-i18n="ctl_tier"></span> <select id="wTier" class="tierSel" data-mode="id"></select></label>
-      <label><span data-i18n="ctl_filled"></span> <input type="range" id="wFilled" min="0" max="5" value="5"><output id="wFilledV">5</output></label>
-      <label><span data-i18n="ctl_anim"></span> <select id="wAnim"><option value="walk" data-i18n="anim_walk"></option><option value="idle" data-i18n="anim_idle"></option><option value="sprint" data-i18n="anim_sprint"></option></select></label>
-      <label><input type="checkbox" id="wSneak"> <span data-i18n="ctl_sneak"></span></label>
-      <label><input type="checkbox" id="wArmor"> <span data-i18n="ctl_armor"></span></label>
-      <label><input type="checkbox" id="wAnchors"> <span data-i18n="ctl_anchors"></span></label>
-      <label><input type="checkbox" id="wSpin" checked> <span data-i18n="ctl_spin"></span></label>
-      <button class="btn" id="wDrink" type="button" data-i18n="btn_drink"></button>
+      <label><span data-i18n="ctl_item">Item</span> <select id="wKind"><option value="belt" data-i18n="opt_belt">Belt</option><option value="band" data-i18n="opt_band">Bandolier</option></select></label>
+      <label><span data-i18n="ctl_tier">Tier</span> <select id="wTier" class="tierSel" data-mode="id"></select></label>
+      <label><span data-i18n="ctl_filled">Filled</span> <input type="range" id="wFilled" min="0" max="5" value="5"><output id="wFilledV">5</output></label>
+      <label><span data-i18n="ctl_anim">Animation</span> <select id="wAnim"><option value="walk" data-i18n="anim_walk">Walking</option><option value="idle" data-i18n="anim_idle">Idle</option><option value="sprint" data-i18n="anim_sprint">Sprinting</option></select></label>
+      <label><input type="checkbox" id="wSneak"> <span data-i18n="ctl_sneak">Sneaking</span></label>
+      <label><input type="checkbox" id="wArmor"> <span data-i18n="ctl_armor">Iron chestplate</span></label>
+      <label><input type="checkbox" id="wAnchors"> <span data-i18n="ctl_anchors">Show anchors</span></label>
+      <label><input type="checkbox" id="wSpin" checked> <span data-i18n="ctl_spin">Rotate</span></label>
+      <button class="btn" id="wDrink" type="button" data-i18n="btn_drink">Drink one</button>
     </div>
-    <div class="stage sky"><canvas id="wornCanvas" width="1160" height="660" aria-label="3D character with belt or bandolier"></canvas><div class="hint" data-i18n="drag_hint"></div></div>
-    <p class="note" data-i18n="demo_note"></p>
+    <div class="stage sky"><canvas id="wornCanvas" width="1160" height="660" aria-label="3D character with belt or bandolier"></canvas><div class="hint" data-i18n="drag_hint">Drag to rotate</div></div>
+    <p class="note" data-i18n="demo_note">The bandolier crosses from the left shoulder. With a chestplate the strap grows from 0.5 to 1.15 px so it sits over the armour. Browser preview with the alchemist dummy; in game it uses your skin.</p>
   </div>
 </section>
 
 <!-- WHEEL + HUD -->
 <section id="wheel" class="sec">
   <div class="wrap">
-    <h2 data-i18n="wheel_t"></h2>
-    <p class="lead2" data-i18n="wheel_lead"></p>
+    <h2 data-i18n="wheel_t">Potion wheel</h2>
+    <p class="lead2" data-i18n="wheel_lead">Hold G, aim at a slice and let go to drink. Left click also drinks; right click or letting go in the centre cancels. Slots and selection frame from the game mode switcher (F3+F4), with dividers between slices.</p>
     <div class="ctl">
-      <label><span data-i18n="ctl_slots"></span> <select id="rTier"><option>3</option><option>4</option><option selected>5</option></select></label>
-      <label><span data-i18n="ctl_screen"></span> <select id="rSize"><option value="480x270" data-scale="4"></option><option value="640x360" data-scale="3"></option><option value="960x540" data-scale="2"></option></select></label>
-      <button class="btn alt" id="rRefill" type="button" data-i18n="btn_refill"></button>
+      <label><span data-i18n="ctl_slots">Slots</span> <select id="rTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_screen">Screen</span> <select id="rSize"><option value="480x270" data-scale="4"></option><option value="640x360" data-scale="3"></option><option value="960x540" data-scale="2"></option></select></label>
+      <button class="btn alt" id="rRefill" type="button" data-i18n="btn_refill">Refill</button>
     </div>
-    <div class="stage"><canvas id="wheelCanvas" width="1440" height="810" aria-label="Interactive potion wheel"></canvas><div class="hint" data-i18n="wheel_hint"></div></div>
-    <p class="note" data-i18n="wheel_note"></p>
+    <div class="stage"><canvas id="wheelCanvas" width="1440" height="810" aria-label="Interactive potion wheel"></canvas><div class="hint" data-i18n="wheel_hint">Move the mouse over the wheel and click to drink</div></div>
+    <p class="note" data-i18n="wheel_note">The wheel resizes so it never covers the hotbar, hearts or hunger bar.</p>
 
-    <h2 class="mt" id="hud" data-i18n="hud_t"></h2>
-    <p class="lead2" data-i18n="hud_lead"></p>
+    <h2 class="mt" id="hud" data-i18n="hud_t">HUD</h2>
+    <p class="lead2" data-i18n="hud_lead">A slice of the vanilla hotbar next to the off-hand slot. The key sits above each slot in grey, the count works like the hotbar and the cooldown uses the white sweep of vanilla items.</p>
     <div class="ctl">
-      <label><span data-i18n="ctl_slots"></span> <select id="hTier"><option>3</option><option>4</option><option selected>5</option></select></label>
-      <label><span data-i18n="ctl_side"></span> <select id="hSide"><option value="LEFT" data-i18n="side_left"></option><option value="RIGHT" data-i18n="side_right"></option></select></label>
-      <label><span data-i18n="ctl_scale"></span> <select id="hScale"><option value="1">1.0</option><option value="0.75">0.75</option><option value="0.5">0.5</option></select></label>
-      <label><input type="checkbox" id="hEmpty" checked> <span data-i18n="ctl_empty"></span></label>
-      <label><input type="checkbox" id="hKeys" checked> <span data-i18n="ctl_keys"></span></label>
-      <button class="btn" id="hDrink" type="button" data-i18n="btn_drink1"></button>
+      <label><span data-i18n="ctl_slots">Slots</span> <select id="hTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_side">Side</span> <select id="hSide"><option value="LEFT" data-i18n="side_left">Left (default)</option><option value="RIGHT" data-i18n="side_right">Right</option></select></label>
+      <label><span data-i18n="ctl_scale">Scale</span> <select id="hScale"><option value="1">1.0</option><option value="0.75">0.75</option><option value="0.5">0.5</option></select></label>
+      <label><input type="checkbox" id="hEmpty" checked> <span data-i18n="ctl_empty">Show empty</span></label>
+      <label><input type="checkbox" id="hKeys" checked> <span data-i18n="ctl_keys">Show keys</span></label>
+      <button class="btn" id="hDrink" type="button" data-i18n="btn_drink1">Drink slot 1</button>
     </div>
     <div class="stage"><canvas id="hudCanvas" width="1440" height="540" aria-label="Belt HUD"></canvas></div>
-    <p class="note" data-i18n="hud_note"></p>
+    <p class="note" data-i18n="hud_note">Default cooldown: 100 ticks (5 s), set in activationCooldownTicks.</p>
   </div>
 </section>
 
 <!-- BENCH -->
 <section id="bench" class="sec dark">
   <div class="wrap">
-    <h2 data-i18n="bench_t"></h2>
-    <p class="lead2" data-i18n="bench_lead"></p>
+    <h2 data-i18n="bench_t">Advanced Alchemy Bench</h2>
+    <p class="lead2" data-i18n="bench_lead">A 2×1 block. It needs a free block to the right of whoever places it. Breaking either half removes the whole bench and drops one item.</p>
     <div class="two">
-      <div class="stage sky"><canvas id="benchCanvas" width="900" height="600" aria-label="3D alchemy bench"></canvas><div class="hint" data-i18n="drag_hint"></div></div>
+      <div class="stage sky"><canvas id="benchCanvas" width="900" height="600" aria-label="3D alchemy bench"></canvas><div class="hint" data-i18n="drag_hint">Drag to rotate</div></div>
       <div>
-        <h3 data-i18n="bench_gui_t"></h3>
-        <div class="ctl"><label><span data-i18n="ctl_beltsel"></span> <select id="gTier" class="tierSel" data-mode="index"></select></label></div>
+        <h3 data-i18n="bench_gui_t">Bench screen</h3>
+        <div class="ctl"><label><span data-i18n="ctl_beltsel">Belt</span> <select id="gTier" class="tierSel" data-mode="index"></select></label></div>
         <div class="stage plain"><canvas id="guiCanvas" width="528" height="498" aria-label="Bench screen"></canvas></div>
-        <p class="note" data-i18n="bench_note"></p>
+        <p class="note" data-i18n="bench_note">Slots above the belt's tier show a padlock. Each slot holds one kind of potion, up to the tier's limit.</p>
       </div>
     </div>
   </div>
@@ -139,9 +140,9 @@
 <!-- ITEMS -->
 <section id="items" class="sec">
   <div class="wrap">
-    <h2 data-i18n="items_t"></h2>
-    <p class="lead2" data-i18n="items_lead"></p>
-    <div class="ctl"><label><span data-i18n="items_bg"></span> <select id="itemBg"><option value="slot" data-i18n="bg_slot"></option><option value="dark" data-i18n="bg_dark"></option><option value="light" data-i18n="bg_light"></option></select></label></div>
+    <h2 data-i18n="items_t">Items &amp; tiers</h2>
+    <p class="lead2" data-i18n="items_lead">Nine icons: belt, bandolier and the looped belt (beltStyle = LOOP), in three tiers. Colours and pixels taken from the Minecraft 1.21.1 palettes.</p>
+    <div class="ctl"><label><span data-i18n="items_bg">Background</span> <select id="itemBg"><option value="slot" data-i18n="bg_slot">Inventory slot</option><option value="dark" data-i18n="bg_dark">Dark</option><option value="light" data-i18n="bg_light">Light</option></select></label></div>
     <div class="items" id="itemGrid"></div>
   </div>
 </section>
@@ -149,8 +150,8 @@
 <!-- RECIPES -->
 <section id="recipes" class="sec dark">
   <div class="wrap">
-    <h2 data-i18n="recipes_t"></h2>
-    <p class="lead2" data-i18n="recipes_lead"></p>
+    <h2 data-i18n="recipes_t">Recipes</h2>
+    <p class="lead2" data-i18n="recipes_lead">Upgrading a tier keeps everything inside: potions, custom name and enchantments.</p>
     <div class="recipes" id="recipeGrid"></div>
   </div>
 </section>
@@ -158,15 +159,15 @@
 <!-- MECHANICS -->
 <section id="mechanics" class="sec">
   <div class="wrap">
-    <h2 data-i18n="mech_t"></h2>
+    <h2 data-i18n="mech_t">Mechanics</h2>
     <div class="two">
-      <div class="card"><h3 data-i18n="tiers_t"></h3><table class="stack" id="tierT"></table><p class="note" data-i18n="tiers_note"></p></div>
-      <div class="card"><h3 data-i18n="acc_t"></h3><div class="accepted" id="accepted"></div><p class="note" data-i18n="acc_note"></p></div>
+      <div class="card"><h3 data-i18n="tiers_t">Tiers</h3><table class="stack" id="tierT"></table><p class="note" data-i18n="tiers_note">The belt goes in the belt slot (Curios, Trinkets or Baubles, depending on the version). Belt and bandolier share the slot: one or the other.</p></div>
+      <div class="card"><h3 data-i18n="acc_t">What goes on the belt</h3><div class="accepted" id="accepted"></div><p class="note" data-i18n="acc_note">Only items in the potionbelt:belt_potions tag are accepted. To accept items from other mods, add them to the tag (with allowModdedPotionsFromTag on).</p></div>
     </div>
     <div class="two mt-s">
-      <div class="card"><h3 data-i18n="gulp_t"></h3><p class="note" data-i18n="gulp_d"></p><div class="gulp" id="gulpLv"></div>
-        <h4 data-i18n="loot_t"></h4><div class="scroll"><table class="stack" id="lootT"></table></div></div>
-      <div class="card"><h3 data-i18n="drink_t"></h3><ul class="list"><li data-i18n="d1"></li><li data-i18n="d2"></li><li data-i18n="d3"></li><li data-i18n="d4"></li><li data-i18n="d5"></li><li data-i18n="d6"></li></ul></div>
+      <div class="card"><h3 data-i18n="gulp_t">Magic Gulp</h3><p class="note" data-i18n="gulp_d">Chestplate enchantment, up to level III. Speeds up only the potions drunk from the belt. Found on the enchanting table, in villager trades and in the structure loot below.</p><div class="gulp" id="gulpLv"></div>
+        <h4 data-i18n="loot_t">Where to find it (chance in %)</h4><div class="scroll"><table class="stack" id="lootT"></table></div></div>
+      <div class="card"><h3 data-i18n="drink_t">When drinking</h3><ul class="list"><li data-i18n="d1">Normal potion: normal drinking time, minus Magic Gulp.</li><li data-i18n="d2">Splash and lingering: thrown straight from the belt.</li><li data-i18n="d3">Milk bucket: drunk, and the empty bucket comes back.</li><li data-i18n="d4">After use, the belt goes on cooldown (activationCooldownTicks, 100 ticks).</li><li data-i18n="d5">Usable while sprinting and in combat (configurable).</li><li data-i18n="d6">Effect duration can be scaled with durationMultiplier (0.25× to 4×).</li></ul></div>
     </div>
   </div>
 </section>
@@ -174,22 +175,22 @@
 <!-- CONFIG -->
 <section id="config" class="sec dark">
   <div class="wrap">
-    <h2 data-i18n="cfg_t"></h2>
-    <p class="lead2" data-i18n="cfg_lead"></p>
+    <h2 data-i18n="cfg_t">Controls &amp; config</h2>
+    <p class="lead2" data-i18n="cfg_lead">Everything can be changed in Mods → Potion Belt → Config. Keys that clash with another action show in red.</p>
     <div class="two">
-      <div class="card"><h3 data-i18n="keys_t"></h3><table class="stack" id="keysT"></table></div>
-      <div class="card"><h3 data-i18n="mode_t"></h3><table><tbody>
-        <tr><td><b>HOTKEYS</b></td><td data-i18n="m_hot"></td></tr><tr><td><b>WHEEL</b></td><td data-i18n="m_wheel"></td></tr><tr><td><b>BOTH</b></td><td data-i18n="m_both"></td></tr></tbody></table></div>
+      <div class="card"><h3 data-i18n="keys_t">Default keys</h3><table class="stack" id="keysT"></table></div>
+      <div class="card"><h3 data-i18n="mode_t">Selection mode</h3><table><tbody>
+        <tr><td><b>HOTKEYS</b></td><td data-i18n="m_hot">One key per slot (default).</td></tr><tr><td><b>WHEEL</b></td><td data-i18n="m_wheel">Hold the wheel key, aim and release.</td></tr><tr><td><b>BOTH</b></td><td data-i18n="m_both">Both at once.</td></tr></tbody></table></div>
     </div>
-    <h3 class="mt-s" data-i18n="client_t"></h3><div class="card scroll"><table class="stack" id="cfgClient"></table></div>
-    <h3 class="mt-s" data-i18n="common_t"></h3><div class="card scroll"><table class="stack" id="cfgCommon"></table></div>
+    <h3 class="mt-s" data-i18n="client_t">Client config</h3><div class="card scroll"><table class="stack" id="cfgClient"></table></div>
+    <h3 class="mt-s" data-i18n="common_t">Common config (server)</h3><div class="card scroll"><table class="stack" id="cfgCommon"></table></div>
     <details class="tech mt-s">
-      <summary data-i18n="tech_t"></summary>
-      <p class="note" data-i18n="tech_lead"></p>
+      <summary data-i18n="tech_t">Technical details: model positions</summary>
+      <p class="note" data-i18n="tech_lead">Model coordinates in player pixels (y down, front at negative z), as in PotionBeltCurioRenderer.</p>
       <div class="card scroll"><table class="stack" id="partsT"></table></div>
       <div class="two mt-s">
-        <div class="card scroll"><h4 data-i18n="anchors_belt"></h4><table class="stack" id="waistT"></table></div>
-        <div class="card scroll"><h4 data-i18n="anchors_band"></h4><table class="stack" id="sashT"></table><p class="note" data-i18n="sash_note"></p></div>
+        <div class="card scroll"><h4 data-i18n="anchors_belt">Belt anchors</h4><table class="stack" id="waistT"></table></div>
+        <div class="card scroll"><h4 data-i18n="anchors_band">Bandolier anchors</h4><table class="stack" id="sashT"></table><p class="note" data-i18n="sash_note">Strap rotated 0.6 rad (34°) at pivot (0, 6, 0). Spacing: 3 px up to 3 slots, 2.6 px with 4 or 5.</p></div>
       </div>
     </details>
   </div>
@@ -198,43 +199,40 @@
 <!-- VERSIONS -->
 <section id="versions" class="sec">
   <div class="wrap">
-    <h2 data-i18n="versions_t"></h2>
-    <p class="lead2" data-i18n="versions_lead"></p>
+    <h2 data-i18n="versions_t">Versions &amp; loaders</h2>
+    <p class="lead2" data-i18n="versions_lead">Pick the JAR for your exact Minecraft version and loader.</p>
     <div class="grid3">
-      <div class="card"><h3 data-i18n="v_main"></h3><p data-i18n="v_main_d"></p></div>
-      <div class="card"><h3 data-i18n="v_ports"></h3><p data-i18n="v_ports_d"></p></div>
-      <div class="card"><h3 data-i18n="v_deps"></h3><p data-i18n="v_deps_d"></p></div>
+      <div class="card"><h3 data-i18n="v_main">Main release</h3><p data-i18n="v_main_d">NeoForge 1.21.1 with Curios API.</p></div>
+      <div class="card"><h3 data-i18n="v_ports">Ports</h3><p data-i18n="v_ports_d">Forge, NeoForge and Fabric from 1.16.5 to 26.4, plus a Forge 1.12.2 prototype. Many ports are still alpha.</p></div>
+      <div class="card"><h3 data-i18n="v_deps">Dependencies</h3><p data-i18n="v_deps_d">Forge and NeoForge: Curios API. Fabric: Fabric API and Trinkets. Forge 1.12.2: Baubles.</p></div>
     </div>
-    <p class="note" data-i18n="v_new"></p>
-    <h3 class="mt-s" data-i18n="v_list"></h3>
+    <p class="note" data-i18n="v_new">The new look (belt on the character, HUD and wheel) arrives first on NeoForge 1.21.1.</p>
+    <h3 class="mt-s" data-i18n="v_list">All versions with a build</h3>
     <div class="vers" id="versList"></div>
-    <p><a class="btn cf-files" target="_blank" rel="noopener" data-i18n="cta_download"></a></p>
+    <p><a class="btn cf-files" target="_blank" rel="noopener" data-i18n="cta_download">Download on CurseForge</a></p>
   </div>
 </section>
 
 <!-- SUPPORT -->
-<section id="support" class="sec dark support">
+<section id="support" class="sec dark">
   <div class="wrap support-in">
-    <div class="flag-big" aria-hidden="true">🇧🇷</div>
-    <h2 data-i18n="support_t"></h2>
-    <p class="lead2" data-i18n="support_d"></p>
-    <div class="row center">
-      <a class="btn big gold donate-link" hidden data-i18n="donate" target="_blank" rel="noopener"></a>
-      <a class="btn big alt patreon-link" data-i18n="patreon" target="_blank" rel="noopener"></a>
-    </div>
-    <p class="note donate-soon" data-i18n="support_soon"></p>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Made by a Brazilian</span></p>
+    <h2 data-i18n="support_t">Support the mod</h2>
+    <p class="lead2" data-i18n="support_d">Potion Belt is free and made in Brazil by one developer in his spare time. If it made your adventures better, a donation helps keep the updates coming.</p>
+    <div class="row center"><a class="btn donate-link" data-i18n="support_btn" target="_blank" rel="noopener">Support the creator</a></div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="brand"><img src="assets/img/logo.png" alt="" width="28" height="28"><span>Potion Belt</span> <span class="ver"></span></div>
-    <p><span aria-hidden="true">🇧🇷</span> <span data-i18n="footer_made"></span> · the_steel_soul · <a class="cf-link" target="_blank" rel="noopener">CurseForge</a> · <a class="patreon-link" target="_blank" rel="noopener">Patreon</a></p>
-    <p class="note" data-i18n="footer_disc"></p>
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">Made by a Brazilian, The Steel Soul, for players everywhere.</span></p>
+    <div class="row"><a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">Download on CurseForge</a><a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">Support the creator</a></div>
+    <small><span data-i18n="footer_disc">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span> <span class="ver"></span></small>
   </div>
 </footer>
 
+<script>window.FIXED_LANG='en';window.SITE_BASE='';</script>
 <script src="config.js"></script>
 <script src="i18n.js"></script>
 <script src="vendor/three.min.js"></script>

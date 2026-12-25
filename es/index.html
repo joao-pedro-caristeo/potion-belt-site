@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Belt: mod de Minecraft para beber pociones desde el cinturón</title>
+<meta name="description" content="Potion Belt es un mod para Minecraft Java: cinturones y bandoleras que guardan tus pociones, rueda de pociones, atajos, mesa de alquimia y el cinturón visible en tu personaje. Hecho en Brasil.">
+<meta property="og:title" content="Potion Belt: Minecraft mod">
+<meta property="og:description" content="Belts and bandoliers for your potions, a potion wheel, hotkeys and an alchemy bench. Made in Brazil.">
+<meta property="og:image" content="https://the-steel-soul.github.io/potion-belt/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/potion-belt/es/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/potion-belt/es/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/potion-belt/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/potion-belt/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/potion-belt/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/potion-belt/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/potion-belt/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/potion-belt/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/potion-belt/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">Funciones</a><a href="#demo" data-i18n="nav_demo">Pruébalo</a><a href="#wheel" data-i18n="nav_wheel">Rueda y HUD</a>
+      <a href="#bench" data-i18n="nav_bench">Mesa</a><a href="#items" data-i18n="nav_items">Objetos</a><a href="#recipes" data-i18n="nav_recipes">Recetas</a>
+      <a href="#mechanics" data-i18n="nav_mech">Mecánicas</a><a href="#config" data-i18n="nav_config">Controles</a><a href="#versions" data-i18n="nav_versions">Versiones</a>
+      <a href="#support" data-i18n="nav_support">Apoyo</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Hecho por un brasileño</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">Idioma</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<header class="capa">
+  <div class="wrap">
+    <h1>Potion Belt</h1>
+    <p class="sub" data-i18n="hero_lead">Lleva tus pociones en un cinturón o bandolera y bébelas en un instante, con atajos o con una rueda. Tres niveles, una mesa de alquimia de 2×1 y el cinturón se ve en tu personaje con las pociones reales colgando.</p>
+    <div class="row">
+      <a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">Descargar en CurseForge</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">Pruébalo en el navegador</a>
+      <a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">Apoyar al creador</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Hecho por un brasileño</span></p>
+    <div class="hero-stage"><canvas id="ovCanvas" width="560" height="640" aria-label="Character wearing the Grandmaster belt"></canvas></div>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>3</dt><dd data-i18n="stat_tiers">niveles</dd></div>
+  <div><dt>40</dt><dd data-i18n="stat_potions">pociones como máximo</dd></div>
+  <div><dt>1.12.2 → 26.4</dt><dd data-i18n="stat_versions">versiones de Minecraft</dd></div>
+</dl></div></div>
+
+<!-- FEATURES -->
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/grandmaster_alchemists_belt.png" alt=""></div><h3 data-i18n="f1_t">Bebe en un instante</h3><p data-i18n="f1_d">Cada ranura del cinturón tiene su tecla: Z, X, C, V y B. Al pulsarla, la poción se bebe o se lanza directo desde el cinturón.</p><div class="keys"><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="miniWheel" width="96" height="96"></canvas></div><h3 data-i18n="f2_t">Rueda de pociones</h3><p data-i18n="f2_d">Mantén G, apunta a una porción y suelta. Funciona en combate y corriendo.</p><div class="keys"><kbd>G</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/v_brewing_stand.png" alt=""></div><h3 data-i18n="f3_t">Advanced Alchemy Bench</h3><p data-i18n="f3_d">Una mesa de 2×1 para cargar el cinturón. Cada ranura guarda un tipo de poción.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/grandmaster_alchemists_bandolier.png" alt=""></div><h3 data-i18n="f4_t">En tu personaje</h3><p data-i18n="f4_d">Cinturón o bandolera, sobre la armadura, con cada poción que llevas colgando y balanceándose al caminar.</p></article>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">Pruébalo</h2>
+    <p class="lead2" data-i18n="demo_lead">El mismo modelo del mod: correa de cuero sombreada, hebilla de metal, una anilla por ranura llena y la poción real colgando. Arrastra para girar, usa la rueda para acercar.</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_item">Objeto</span> <select id="wKind"><option value="belt" data-i18n="opt_belt">Cinturón</option><option value="band" data-i18n="opt_band">Bandolera</option></select></label>
+      <label><span data-i18n="ctl_tier">Nivel</span> <select id="wTier" class="tierSel" data-mode="id"></select></label>
+      <label><span data-i18n="ctl_filled">Llenas</span> <input type="range" id="wFilled" min="0" max="5" value="5"><output id="wFilledV">5</output></label>
+      <label><span data-i18n="ctl_anim">Animación</span> <select id="wAnim"><option value="walk" data-i18n="anim_walk">Caminando</option><option value="idle" data-i18n="anim_idle">Quieto</option><option value="sprint" data-i18n="anim_sprint">Corriendo</option></select></label>
+      <label><input type="checkbox" id="wSneak"> <span data-i18n="ctl_sneak">Agachado</span></label>
+      <label><input type="checkbox" id="wArmor"> <span data-i18n="ctl_armor">Peto de hierro</span></label>
+      <label><input type="checkbox" id="wAnchors"> <span data-i18n="ctl_anchors">Mostrar anclajes</span></label>
+      <label><input type="checkbox" id="wSpin" checked> <span data-i18n="ctl_spin">Girar</span></label>
+      <button class="btn" id="wDrink" type="button" data-i18n="btn_drink">Beber una</button>
+    </div>
+    <div class="stage sky"><canvas id="wornCanvas" width="1160" height="660" aria-label="3D character with belt or bandolier"></canvas><div class="hint" data-i18n="drag_hint">Arrastra para girar</div></div>
+    <p class="note" data-i18n="demo_note">La bandolera cruza desde el hombro izquierdo. Con peto, la correa crece de 0,5 a 1,15 px para quedar sobre la armadura. Vista previa en el navegador con el muñeco alquimista; en el juego usa tu skin.</p>
+  </div>
+</section>
+
+<!-- WHEEL + HUD -->
+<section id="wheel" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="wheel_t">Rueda de pociones</h2>
+    <p class="lead2" data-i18n="wheel_lead">Mantén G, apunta a una porción y suelta para beber. El clic izquierdo también bebe; el clic derecho o soltar en el centro cancela. Ranuras y marco de selección del selector de modo de juego (F3+F4), con separadores entre porciones.</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots">Ranuras</span> <select id="rTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_screen">Pantalla</span> <select id="rSize"><option value="480x270" data-scale="4"></option><option value="640x360" data-scale="3"></option><option value="960x540" data-scale="2"></option></select></label>
+      <button class="btn alt" id="rRefill" type="button" data-i18n="btn_refill">Rellenar</button>
+    </div>
+    <div class="stage"><canvas id="wheelCanvas" width="1440" height="810" aria-label="Interactive potion wheel"></canvas><div class="hint" data-i18n="wheel_hint">Pasa el ratón sobre la rueda y haz clic para beber</div></div>
+    <p class="note" data-i18n="wheel_note">La rueda cambia de tamaño para no tapar nunca la barra rápida, los corazones ni el hambre.</p>
+
+    <h2 class="mt" id="hud" data-i18n="hud_t">HUD</h2>
+    <p class="lead2" data-i18n="hud_lead">Un trozo de la barra rápida vanilla junto a la ranura de la mano secundaria. La tecla va en gris sobre cada ranura, la cantidad funciona como en la barra rápida y la recarga usa el barrido blanco de los objetos vanilla.</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots">Ranuras</span> <select id="hTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_side">Lado</span> <select id="hSide"><option value="LEFT" data-i18n="side_left">Izquierda (por defecto)</option><option value="RIGHT" data-i18n="side_right">Derecha</option></select></label>
+      <label><span data-i18n="ctl_scale">Escala</span> <select id="hScale"><option value="1">1.0</option><option value="0.75">0.75</option><option value="0.5">0.5</option></select></label>
+      <label><input type="checkbox" id="hEmpty" checked> <span data-i18n="ctl_empty">Mostrar vacías</span></label>
+      <label><input type="checkbox" id="hKeys" checked> <span data-i18n="ctl_keys">Mostrar teclas</span></label>
+      <button class="btn" id="hDrink" type="button" data-i18n="btn_drink1">Beber ranura 1</button>
+    </div>
+    <div class="stage"><canvas id="hudCanvas" width="1440" height="540" aria-label="Belt HUD"></canvas></div>
+    <p class="note" data-i18n="hud_note">Recarga por defecto: 100 ticks (5 s), en activationCooldownTicks.</p>
+  </div>
+</section>
+
+<!-- BENCH -->
+<section id="bench" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="bench_t">Advanced Alchemy Bench</h2>
+    <p class="lead2" data-i18n="bench_lead">Un bloque de 2×1. Necesita un bloque libre a la derecha de quien la coloca. Romper cualquiera de las dos mitades quita la mesa entera y suelta un objeto.</p>
+    <div class="two">
+      <div class="stage sky"><canvas id="benchCanvas" width="900" height="600" aria-label="3D alchemy bench"></canvas><div class="hint" data-i18n="drag_hint">Arrastra para girar</div></div>
+      <div>
+        <h3 data-i18n="bench_gui_t">Pantalla de la mesa</h3>
+        <div class="ctl"><label><span data-i18n="ctl_beltsel">Cinturón</span> <select id="gTier" class="tierSel" data-mode="index"></select></label></div>
+        <div class="stage plain"><canvas id="guiCanvas" width="528" height="498" aria-label="Bench screen"></canvas></div>
+        <p class="note" data-i18n="bench_note">Las ranuras por encima del nivel del cinturón muestran un candado. Cada ranura guarda un tipo de poción, hasta el límite del nivel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITEMS -->
+<section id="items" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="items_t">Objetos y niveles</h2>
+    <p class="lead2" data-i18n="items_lead">Nueve iconos: cinturón, bandolera y el cinturón enrollado (beltStyle = LOOP), en tres niveles. Colores y píxeles tomados de las paletas de Minecraft 1.21.1.</p>
+    <div class="ctl"><label><span data-i18n="items_bg">Fondo</span> <select id="itemBg"><option value="slot" data-i18n="bg_slot">Ranura del inventario</option><option value="dark" data-i18n="bg_dark">Oscuro</option><option value="light" data-i18n="bg_light">Claro</option></select></label></div>
+    <div class="items" id="itemGrid"></div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t">Recetas</h2>
+    <p class="lead2" data-i18n="recipes_lead">Subir de nivel conserva todo lo que hay dentro: pociones, nombre personalizado y encantamientos.</p>
+    <div class="recipes" id="recipeGrid"></div>
+  </div>
+</section>
+
+<!-- MECHANICS -->
+<section id="mechanics" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="mech_t">Mecánicas</h2>
+    <div class="two">
+      <div class="card"><h3 data-i18n="tiers_t">Niveles</h3><table class="stack" id="tierT"></table><p class="note" data-i18n="tiers_note">El cinturón va en la ranura de cinturón (Curios, Trinkets o Baubles, según la versión). Cinturón y bandolera comparten la ranura: uno u otro.</p></div>
+      <div class="card"><h3 data-i18n="acc_t">Qué va en el cinturón</h3><div class="accepted" id="accepted"></div><p class="note" data-i18n="acc_note">Solo se aceptan objetos de la etiqueta potionbelt:belt_potions. Para aceptar objetos de otros mods, añádelos a la etiqueta (con allowModdedPotionsFromTag activado).</p></div>
+    </div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="gulp_t">Magic Gulp</h3><p class="note" data-i18n="gulp_d">Encantamiento de peto, hasta el nivel III. Acelera solo las pociones bebidas desde el cinturón. Sale en la mesa de encantamientos, en tratos con aldeanos y en el botín de las estructuras de abajo.</p><div class="gulp" id="gulpLv"></div>
+        <h4 data-i18n="loot_t">Dónde encontrarlo (probabilidad en %)</h4><div class="scroll"><table class="stack" id="lootT"></table></div></div>
+      <div class="card"><h3 data-i18n="drink_t">Al beber</h3><ul class="list"><li data-i18n="d1">Poción normal: tiempo normal de beber, menos Magic Gulp.</li><li data-i18n="d2">Arrojadiza y persistente: se lanzan directo desde el cinturón.</li><li data-i18n="d3">Cubo de leche: se bebe y el cubo vacío vuelve.</li><li data-i18n="d4">Después de usarlo, el cinturón entra en recarga (activationCooldownTicks, 100 ticks).</li><li data-i18n="d5">Se puede usar corriendo y en combate (configurable).</li><li data-i18n="d6">La duración del efecto se puede escalar con durationMultiplier (de 0,25× a 4×).</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="config" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t">Controles y configuración</h2>
+    <p class="lead2" data-i18n="cfg_lead">Todo se puede cambiar en Mods → Potion Belt → Config. Las teclas que chocan con otra acción aparecen en rojo.</p>
+    <div class="two">
+      <div class="card"><h3 data-i18n="keys_t">Teclas por defecto</h3><table class="stack" id="keysT"></table></div>
+      <div class="card"><h3 data-i18n="mode_t">Modo de selección</h3><table><tbody>
+        <tr><td><b>HOTKEYS</b></td><td data-i18n="m_hot">Una tecla por ranura (por defecto).</td></tr><tr><td><b>WHEEL</b></td><td data-i18n="m_wheel">Mantén la tecla de la rueda, apunta y suelta.</td></tr><tr><td><b>BOTH</b></td><td data-i18n="m_both">Las dos formas a la vez.</td></tr></tbody></table></div>
+    </div>
+    <h3 class="mt-s" data-i18n="client_t">Configuración del cliente</h3><div class="card scroll"><table class="stack" id="cfgClient"></table></div>
+    <h3 class="mt-s" data-i18n="common_t">Configuración común (servidor)</h3><div class="card scroll"><table class="stack" id="cfgCommon"></table></div>
+    <details class="tech mt-s">
+      <summary data-i18n="tech_t">Detalles técnicos: posiciones del modelo</summary>
+      <p class="note" data-i18n="tech_lead">Coordenadas del modelo en píxeles del jugador (y hacia abajo, frente en z negativo), como en PotionBeltCurioRenderer.</p>
+      <div class="card scroll"><table class="stack" id="partsT"></table></div>
+      <div class="two mt-s">
+        <div class="card scroll"><h4 data-i18n="anchors_belt">Anclajes del cinturón</h4><table class="stack" id="waistT"></table></div>
+        <div class="card scroll"><h4 data-i18n="anchors_band">Anclajes de la bandolera</h4><table class="stack" id="sashT"></table><p class="note" data-i18n="sash_note">Correa girada 0,6 rad (34°) en el pivote (0, 6, 0). Separación: 3 px hasta 3 ranuras, 2,6 px con 4 o 5.</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- VERSIONS -->
+<section id="versions" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">Versiones y loaders</h2>
+    <p class="lead2" data-i18n="versions_lead">Elige el JAR de tu versión exacta de Minecraft y de tu loader.</p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="v_main">Versión principal</h3><p data-i18n="v_main_d">NeoForge 1.21.1 con Curios API.</p></div>
+      <div class="card"><h3 data-i18n="v_ports">Ports</h3><p data-i18n="v_ports_d">Forge, NeoForge y Fabric de la 1.16.5 a la 26.4, más un prototipo para Forge 1.12.2. Muchos ports siguen en alfa.</p></div>
+      <div class="card"><h3 data-i18n="v_deps">Dependencias</h3><p data-i18n="v_deps_d">Forge y NeoForge: Curios API. Fabric: Fabric API y Trinkets. Forge 1.12.2: Baubles.</p></div>
+    </div>
+    <p class="note" data-i18n="v_new">El aspecto nuevo (cinturón en el personaje, HUD y rueda) llega primero a NeoForge 1.21.1.</p>
+    <h3 class="mt-s" data-i18n="v_list">Todas las versiones con build</h3>
+    <div class="vers" id="versList"></div>
+    <p><a class="btn cf-files" target="_blank" rel="noopener" data-i18n="cta_download">Descargar en CurseForge</a></p>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="sec dark">
+  <div class="wrap support-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Hecho por un brasileño</span></p>
+    <h2 data-i18n="support_t">Apoya el mod</h2>
+    <p class="lead2" data-i18n="support_d">Potion Belt es gratuito y está hecho en Brasil por un solo desarrollador en su tiempo libre. Si mejoró tus aventuras, una donación ayuda a que sigan llegando actualizaciones.</p>
+    <div class="row center"><a class="btn donate-link" data-i18n="support_btn" target="_blank" rel="noopener">Apoyar al creador</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">Hecho por un brasileño, The Steel Soul, para jugadores de todo el mundo.</span></p>
+    <div class="row"><a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">Descargar en CurseForge</a><a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">Apoyar al creador</a></div>
+    <small><span data-i18n="footer_disc">No es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft ni asociado con ellos.</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='es';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

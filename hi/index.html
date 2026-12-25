@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Belt: बेल्ट से सीधे पोशन पीने के लिए Minecraft मॉड</title>
+<meta name="description" content="Potion Belt, Minecraft Java का एक मॉड है: पोशन रखने वाली बेल्ट और बैंडोलियर, पोशन व्हील, शॉर्टकट कीज़, एल्केमी बेंच, और बेल्ट आपके कैरेक्टर पर दिखती है। एक ब्राज़ीलियाई द्वारा बनाया गया।">
+<meta property="og:title" content="Potion Belt: Minecraft mod">
+<meta property="og:description" content="Belts and bandoliers for your potions, a potion wheel, hotkeys and an alchemy bench. Made in Brazil.">
+<meta property="og:image" content="https://the-steel-soul.github.io/potion-belt/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/potion-belt/hi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/potion-belt/hi/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/potion-belt/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/potion-belt/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/potion-belt/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/potion-belt/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/potion-belt/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/potion-belt/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/potion-belt/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">खूबियाँ</a><a href="#demo" data-i18n="nav_demo">आज़माएँ</a><a href="#wheel" data-i18n="nav_wheel">व्हील और HUD</a>
+      <a href="#bench" data-i18n="nav_bench">बेंच</a><a href="#items" data-i18n="nav_items">आइटम</a><a href="#recipes" data-i18n="nav_recipes">रेसिपी</a>
+      <a href="#mechanics" data-i18n="nav_mech">मैकेनिक्स</a><a href="#config" data-i18n="nav_config">कंट्रोल</a><a href="#versions" data-i18n="nav_versions">वर्ज़न</a>
+      <a href="#support" data-i18n="nav_support">सहयोग</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">एक ब्राज़ीलियाई द्वारा बनाया गया</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">भाषा</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<header class="capa">
+  <div class="wrap">
+    <h1>Potion Belt</h1>
+    <p class="sub" data-i18n="hero_lead">अपने पोशन बेल्ट या बैंडोलियर पर रखें और शॉर्टकट की या व्हील से पल भर में पिएँ। तीन टियर, 2×1 एल्केमी बेंच, और बेल्ट आपके कैरेक्टर पर दिखती है, जिस पर असली पोशन लटके रहते हैं।</p>
+    <div class="row">
+      <a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">CurseForge से डाउनलोड करें</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">ब्राउज़र में आज़माएँ</a>
+      <a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">क्रिएटर का साथ दें</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">एक ब्राज़ीलियाई द्वारा बनाया गया</span></p>
+    <div class="hero-stage"><canvas id="ovCanvas" width="560" height="640" aria-label="Character wearing the Grandmaster belt"></canvas></div>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>3</dt><dd data-i18n="stat_tiers">टियर</dd></div>
+  <div><dt>40</dt><dd data-i18n="stat_potions">पोशन तक</dd></div>
+  <div><dt>1.12.2 → 26.4</dt><dd data-i18n="stat_versions">Minecraft वर्ज़न</dd></div>
+</dl></div></div>
+
+<!-- FEATURES -->
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/grandmaster_alchemists_belt.png" alt=""></div><h3 data-i18n="f1_t">पल भर में पिएँ</h3><p data-i18n="f1_d">बेल्ट के हर स्लॉट की अपनी की है: Z, X, C, V और B। दबाते ही पोशन बेल्ट से सीधे पिया या फेंका जाता है।</p><div class="keys"><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="miniWheel" width="96" height="96"></canvas></div><h3 data-i18n="f2_t">पोशन व्हील</h3><p data-i18n="f2_d">G दबाए रखें, किसी हिस्से पर निशाना लगाएँ और छोड़ दें। लड़ाई और दौड़ते समय भी काम करता है।</p><div class="keys"><kbd>G</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/v_brewing_stand.png" alt=""></div><h3 data-i18n="f3_t">Advanced Alchemy Bench</h3><p data-i18n="f3_d">बेल्ट भरने के लिए 2×1 बेंच। हर स्लॉट में एक ही तरह का पोशन रहता है।</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/grandmaster_alchemists_bandolier.png" alt=""></div><h3 data-i18n="f4_t">आपके कैरेक्टर पर</h3><p data-i18n="f4_d">बेल्ट या बैंडोलियर कवच के ऊपर पहना जाता है, और आपके हर पोशन उस पर लटकते हैं और चलते समय हिलते हैं।</p></article>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">आज़माएँ</h2>
+    <p class="lead2" data-i18n="demo_lead">मॉड वाला ही मॉडल: छाया वाला चमड़े का पट्टा, धातु का बकल, हर भरे स्लॉट पर एक छल्ला और उस पर लटका असली पोशन। घुमाने के लिए खींचें, ज़ूम के लिए स्क्रॉल करें।</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_item">आइटम</span> <select id="wKind"><option value="belt" data-i18n="opt_belt">बेल्ट</option><option value="band" data-i18n="opt_band">बैंडोलियर</option></select></label>
+      <label><span data-i18n="ctl_tier">टियर</span> <select id="wTier" class="tierSel" data-mode="id"></select></label>
+      <label><span data-i18n="ctl_filled">भरे हुए</span> <input type="range" id="wFilled" min="0" max="5" value="5"><output id="wFilledV">5</output></label>
+      <label><span data-i18n="ctl_anim">एनिमेशन</span> <select id="wAnim"><option value="walk" data-i18n="anim_walk">चलता हुआ</option><option value="idle" data-i18n="anim_idle">खड़ा</option><option value="sprint" data-i18n="anim_sprint">दौड़ता हुआ</option></select></label>
+      <label><input type="checkbox" id="wSneak"> <span data-i18n="ctl_sneak">झुककर चलना</span></label>
+      <label><input type="checkbox" id="wArmor"> <span data-i18n="ctl_armor">लोहे की चेस्टप्लेट</span></label>
+      <label><input type="checkbox" id="wAnchors"> <span data-i18n="ctl_anchors">लगाने की जगहें दिखाएँ</span></label>
+      <label><input type="checkbox" id="wSpin" checked> <span data-i18n="ctl_spin">घुमाएँ</span></label>
+      <button class="btn" id="wDrink" type="button" data-i18n="btn_drink">एक पिएँ</button>
+    </div>
+    <div class="stage sky"><canvas id="wornCanvas" width="1160" height="660" aria-label="3D character with belt or bandolier"></canvas><div class="hint" data-i18n="drag_hint">घुमाने के लिए खींचें</div></div>
+    <p class="note" data-i18n="demo_note">बैंडोलियर बाएँ कंधे से तिरछा जाता है। चेस्टप्लेट पहनने पर पट्टा 0.5 से 1.15 px मोटा हो जाता है ताकि कवच के ऊपर रहे। ब्राउज़र प्रीव्यू में एल्केमिस्ट मॉडल है; गेम में आपकी स्किन दिखती है।</p>
+  </div>
+</section>
+
+<!-- WHEEL + HUD -->
+<section id="wheel" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="wheel_t">पोशन व्हील</h2>
+    <p class="lead2" data-i18n="wheel_lead">G दबाए रखें, किसी हिस्से पर निशाना लगाएँ और पीने के लिए छोड़ें। लेफ़्ट क्लिक से भी पी सकते हैं; राइट क्लिक या बीच में छोड़ने से रद्द होता है। स्लॉट और चयन फ़्रेम गेम मोड स्विचर (F3+F4) वाले हैं, और हिस्सों के बीच विभाजक रेखाएँ हैं।</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots">स्लॉट</span> <select id="rTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_screen">स्क्रीन</span> <select id="rSize"><option value="480x270" data-scale="4"></option><option value="640x360" data-scale="3"></option><option value="960x540" data-scale="2"></option></select></label>
+      <button class="btn alt" id="rRefill" type="button" data-i18n="btn_refill">फिर से भरें</button>
+    </div>
+    <div class="stage"><canvas id="wheelCanvas" width="1440" height="810" aria-label="Interactive potion wheel"></canvas><div class="hint" data-i18n="wheel_hint">माउस व्हील पर ले जाएँ और पीने के लिए क्लिक करें</div></div>
+    <p class="note" data-i18n="wheel_note">व्हील अपना आकार बदलता है ताकि हॉटबार, दिल और भूख कभी न ढके।</p>
+
+    <h2 class="mt" id="hud" data-i18n="hud_t">HUD</h2>
+    <p class="lead2" data-i18n="hud_lead">ऑफ़-हैंड स्लॉट के बगल में वनीला हॉटबार का एक हिस्सा। हर स्लॉट के ऊपर की स्लेटी रंग में दिखती है, संख्या हॉटबार जैसी ही दिखती है और कूलडाउन वनीला आइटम की सफ़ेद स्वीप से दिखता है।</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots">स्लॉट</span> <select id="hTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_side">तरफ़</span> <select id="hSide"><option value="LEFT" data-i18n="side_left">बाएँ (डिफ़ॉल्ट)</option><option value="RIGHT" data-i18n="side_right">दाएँ</option></select></label>
+      <label><span data-i18n="ctl_scale">आकार</span> <select id="hScale"><option value="1">1.0</option><option value="0.75">0.75</option><option value="0.5">0.5</option></select></label>
+      <label><input type="checkbox" id="hEmpty" checked> <span data-i18n="ctl_empty">खाली दिखाएँ</span></label>
+      <label><input type="checkbox" id="hKeys" checked> <span data-i18n="ctl_keys">कीज़ दिखाएँ</span></label>
+      <button class="btn" id="hDrink" type="button" data-i18n="btn_drink1">स्लॉट 1 पिएँ</button>
+    </div>
+    <div class="stage"><canvas id="hudCanvas" width="1440" height="540" aria-label="Belt HUD"></canvas></div>
+    <p class="note" data-i18n="hud_note">डिफ़ॉल्ट कूलडाउन: 100 टिक (5 सेकंड), activationCooldownTicks में।</p>
+  </div>
+</section>
+
+<!-- BENCH -->
+<section id="bench" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="bench_t">Advanced Alchemy Bench</h2>
+    <p class="lead2" data-i18n="bench_lead">2×1 ब्लॉक। रखने वाले की दाईं ओर एक ब्लॉक खाली होना चाहिए। किसी भी आधे हिस्से को तोड़ने पर पूरी बेंच हट जाती है और एक आइटम गिरता है।</p>
+    <div class="two">
+      <div class="stage sky"><canvas id="benchCanvas" width="900" height="600" aria-label="3D alchemy bench"></canvas><div class="hint" data-i18n="drag_hint">घुमाने के लिए खींचें</div></div>
+      <div>
+        <h3 data-i18n="bench_gui_t">बेंच की स्क्रीन</h3>
+        <div class="ctl"><label><span data-i18n="ctl_beltsel">बेल्ट</span> <select id="gTier" class="tierSel" data-mode="index"></select></label></div>
+        <div class="stage plain"><canvas id="guiCanvas" width="528" height="498" aria-label="Bench screen"></canvas></div>
+        <p class="note" data-i18n="bench_note">बेल्ट के टियर से ऊपर के स्लॉट पर ताला दिखता है। हर स्लॉट में एक तरह का पोशन, टियर की सीमा तक, रहता है।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITEMS -->
+<section id="items" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="items_t">आइटम और टियर</h2>
+    <p class="lead2" data-i18n="items_lead">नौ आइकन: बेल्ट, बैंडोलियर और लपेटी हुई बेल्ट (beltStyle = LOOP), तीन टियर में। रंग और पिक्सेल Minecraft 1.21.1 के पैलेट से लिए गए हैं।</p>
+    <div class="ctl"><label><span data-i18n="items_bg">पृष्ठभूमि</span> <select id="itemBg"><option value="slot" data-i18n="bg_slot">इन्वेंटरी स्लॉट</option><option value="dark" data-i18n="bg_dark">गहरा</option><option value="light" data-i18n="bg_light">हल्का</option></select></label></div>
+    <div class="items" id="itemGrid"></div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t">रेसिपी</h2>
+    <p class="lead2" data-i18n="recipes_lead">टियर बढ़ाने पर अंदर की हर चीज़ बनी रहती है: पोशन, अपना नाम और एनचैंटमेंट।</p>
+    <div class="recipes" id="recipeGrid"></div>
+  </div>
+</section>
+
+<!-- MECHANICS -->
+<section id="mechanics" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="mech_t">मैकेनिक्स</h2>
+    <div class="two">
+      <div class="card"><h3 data-i18n="tiers_t">टियर</h3><table class="stack" id="tierT"></table><p class="note" data-i18n="tiers_note">बेल्ट, बेल्ट स्लॉट में जाती है (वर्ज़न के अनुसार Curios, Trinkets या Baubles)। बेल्ट और बैंडोलियर एक ही स्लॉट इस्तेमाल करते हैं: दोनों में से एक।</p></div>
+      <div class="card"><h3 data-i18n="acc_t">बेल्ट में क्या जाता है</h3><div class="accepted" id="accepted"></div><p class="note" data-i18n="acc_note">सिर्फ़ potionbelt:belt_potions टैग के आइटम लिए जाते हैं। दूसरे मॉड के आइटम लेने के लिए उन्हें इस टैग में जोड़ें (allowModdedPotionsFromTag चालू होने पर)।</p></div>
+    </div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="gulp_t">Magic Gulp</h3><p class="note" data-i18n="gulp_d">चेस्टप्लेट का एनचैंटमेंट, लेवल III तक। सिर्फ़ बेल्ट से पिए गए पोशन को तेज़ करता है। एनचैंटिंग टेबल, गाँव वालों से व्यापार और नीचे दी गई संरचनाओं की लूट में मिलता है।</p><div class="gulp" id="gulpLv"></div>
+        <h4 data-i18n="loot_t">कहाँ मिलेगा (संभावना %)</h4><div class="scroll"><table class="stack" id="lootT"></table></div></div>
+      <div class="card"><h3 data-i18n="drink_t">पीते समय</h3><ul class="list"><li data-i18n="d1">सामान्य पोशन: पीने का सामान्य समय, Magic Gulp की छूट घटाकर।</li><li data-i18n="d2">स्प्लैश और लिंगरिंग: बेल्ट से सीधे फेंके जाते हैं।</li><li data-i18n="d3">दूध की बाल्टी: पीने पर खाली बाल्टी वापस मिलती है।</li><li data-i18n="d4">इस्तेमाल के बाद बेल्ट कूलडाउन में जाती है (activationCooldownTicks, 100 टिक)।</li><li data-i18n="d5">दौड़ते और लड़ते समय इस्तेमाल कर सकते हैं (सेटिंग से बदल सकते हैं)।</li><li data-i18n="d6">असर की अवधि durationMultiplier से बदली जा सकती है (0.25× से 4×)।</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="config" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t">कंट्रोल और सेटिंग</h2>
+    <p class="lead2" data-i18n="cfg_lead">सब कुछ Mods → Potion Belt → Config में बदला जा सकता है। किसी दूसरे काम से टकराने वाली कीज़ लाल दिखती हैं।</p>
+    <div class="two">
+      <div class="card"><h3 data-i18n="keys_t">डिफ़ॉल्ट कीज़</h3><table class="stack" id="keysT"></table></div>
+      <div class="card"><h3 data-i18n="mode_t">चुनने का तरीका</h3><table><tbody>
+        <tr><td><b>HOTKEYS</b></td><td data-i18n="m_hot">हर स्लॉट के लिए एक की (डिफ़ॉल्ट)।</td></tr><tr><td><b>WHEEL</b></td><td data-i18n="m_wheel">व्हील की दबाए रखें, निशाना लगाएँ और छोड़ें।</td></tr><tr><td><b>BOTH</b></td><td data-i18n="m_both">दोनों एक साथ।</td></tr></tbody></table></div>
+    </div>
+    <h3 class="mt-s" data-i18n="client_t">क्लाइंट सेटिंग</h3><div class="card scroll"><table class="stack" id="cfgClient"></table></div>
+    <h3 class="mt-s" data-i18n="common_t">साझा सेटिंग (सर्वर)</h3><div class="card scroll"><table class="stack" id="cfgCommon"></table></div>
+    <details class="tech mt-s">
+      <summary data-i18n="tech_t">तकनीकी जानकारी: मॉडल की जगहें</summary>
+      <p class="note" data-i18n="tech_lead">खिलाड़ी के पिक्सेल में मॉडल निर्देशांक (y नीचे की ओर, आगे का हिस्सा ऋणात्मक z पर), PotionBeltCurioRenderer जैसे ही।</p>
+      <div class="card scroll"><table class="stack" id="partsT"></table></div>
+      <div class="two mt-s">
+        <div class="card scroll"><h4 data-i18n="anchors_belt">बेल्ट की जगहें</h4><table class="stack" id="waistT"></table></div>
+        <div class="card scroll"><h4 data-i18n="anchors_band">बैंडोलियर की जगहें</h4><table class="stack" id="sashT"></table><p class="note" data-i18n="sash_note">पट्टा धुरी (0, 6, 0) पर 0.6 rad (34°) घुमाया गया। दूरी: 3 स्लॉट तक 3 px, 4 या 5 पर 2.6 px।</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- VERSIONS -->
+<section id="versions" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">वर्ज़न और लोडर</h2>
+    <p class="lead2" data-i18n="versions_lead">अपने Minecraft वर्ज़न और लोडर से बिल्कुल मेल खाता JAR चुनें।</p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="v_main">मुख्य रिलीज़</h3><p data-i18n="v_main_d">NeoForge 1.21.1, Curios API के साथ।</p></div>
+      <div class="card"><h3 data-i18n="v_ports">पोर्ट</h3><p data-i18n="v_ports_d">Forge, NeoForge और Fabric, 1.16.5 से 26.4 तक, साथ में Forge 1.12.2 का प्रोटोटाइप। कई पोर्ट अभी अल्फ़ा में हैं।</p></div>
+      <div class="card"><h3 data-i18n="v_deps">ज़रूरी मॉड</h3><p data-i18n="v_deps_d">Forge और NeoForge: Curios API। Fabric: Fabric API और Trinkets। Forge 1.12.2: Baubles।</p></div>
+    </div>
+    <p class="note" data-i18n="v_new">नया रूप (कैरेक्टर पर बेल्ट, HUD और व्हील) सबसे पहले NeoForge 1.21.1 पर आएगा।</p>
+    <h3 class="mt-s" data-i18n="v_list">बिल्ड वाले सभी वर्ज़न</h3>
+    <div class="vers" id="versList"></div>
+    <p><a class="btn cf-files" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge से डाउनलोड करें</a></p>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="sec dark">
+  <div class="wrap support-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">एक ब्राज़ीलियाई द्वारा बनाया गया</span></p>
+    <h2 data-i18n="support_t">मॉड का साथ दें</h2>
+    <p class="lead2" data-i18n="support_d">Potion Belt मुफ़्त है और ब्राज़ील का एक डेवलपर इसे अपने खाली समय में बनाता है। अगर इससे आपके रोमांच बेहतर हुए, तो आपका सहयोग अपडेट जारी रखने में मदद करता है।</p>
+    <div class="row center"><a class="btn donate-link" data-i18n="support_btn" target="_blank" rel="noopener">क्रिएटर का साथ दें</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">एक ब्राज़ीलियाई, The Steel Soul, द्वारा दुनिया भर के खिलाड़ियों के लिए बनाया गया।</span></p>
+    <div class="row"><a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">CurseForge से डाउनलोड करें</a><a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">क्रिएटर का साथ दें</a></div>
+    <small><span data-i18n="footer_disc">यह Minecraft का आधिकारिक उत्पाद नहीं है। Mojang या Microsoft द्वारा स्वीकृत नहीं और उनसे जुड़ा नहीं।</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='hi';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,18 +1,13 @@
 (() => {
 'use strict';
-const A = 'assets/img/';
+const B = window.SITE_BASE || '';
+const A = B + 'assets/img/';
 
 // ------------------------------------------------------------ language
-const LANGS = ['en', 'pt', 'es', 'zh', 'de', 'fr', 'ja'];
-function pickLang(){
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q && LANGS.includes(q)) return q;
-  try { const s = localStorage.getItem('pb-lang'); if (s && LANGS.includes(s)) return s; } catch (e) {}
-  for (const l of navigator.languages || [navigator.language || 'en']){
-    const k = l.toLowerCase().slice(0, 2); if (LANGS.includes(k)) return k;
-  }
-  return 'en';
-}
+const LANGS = ['en', 'pt', 'es', 'zh', 'de', 'fr', 'ja', 'hi'];
+// Each language has its own folder (/pt/, /es/ ...); the root is always English.
+// The browser language is never used to pick one.
+function pickLang(){ return LANGS.includes(window.FIXED_LANG) ? window.FIXED_LANG : 'en'; }
 let lang = pickLang();
 const t = (k, vars) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? k; if (vars) for (const [a, b] of Object.entries(vars)) s = s.replace('{' + a + '}', b); return s; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -219,7 +214,7 @@ function animate(rig, time, state){
 const $ = id => document.getElementById(id);
 let ovView, ovRig, wornView, wornRig, wornState, benchView;
 function ovInit(){
-  ovView = makeView($('ovCanvas'), {dist: 88, target: new THREE.Vector3(0,-12,0), pitch: 0.1, static: true});
+  ovView = makeView($('ovCanvas'), {dist: 74, target: new THREE.Vector3(0,-12,0), pitch: 0.1, static: true});
   ovRig = buildPlayer({kind:'belt', tier:'grandmaster', filled:5}); ovView.scene.add(ovRig.g);
 }
 function wornInit(){
@@ -373,7 +368,7 @@ function rows(id, heads, data){
   el.innerHTML = (heads ? `<thead><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : '') +
     '<tbody>' + data.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(heads ? heads[i] : '')}">${c}</td>`).join('')}</tr>`).join('') + '</tbody>';
 }
-const fx = v => { const s = v.toFixed(2).replace(/\.?0+$/,''); return ['en','zh','ja'].includes(lang) ? s : s.replace('.', ','); };
+const fx = v => { const s = v.toFixed(2).replace(/\.?0+$/,''); return ['pt','es','de','fr'].includes(lang) ? s.replace('.', ',') : s; };
 function renderTexts(){
   const L = I18N[lang];
   document.documentElement.lang = L._html; document.title = t('title');
@@ -390,7 +385,7 @@ function renderTexts(){
   const bg = $('itemBg').value;
   const style = bg === 'slot' ? '' : `background:${bg === 'dark' ? '#1d1726' : '#f4f1ea'};border-color:transparent`;
   $('itemGrid').innerHTML = TIERS.flatMap(tr => kinds.map(([k, label]) => `
-    <div class="item reveal in"><div class="slot" style="${style}"><img src="${A}${tr.item}_${k}.png" alt="${esc(tr.name + ' ' + label)}" loading="lazy"></div>
+    <div class="item gui reveal in"><div class="slot" style="${style}"><img src="${A}${tr.item}_${k}.png" alt="${esc(tr.name + ' ' + label)}" loading="lazy"></div>
     <b class="${tr.cls}">${tr.name}</b><div>${esc(label)}</div><div class="note">${esc(t('per_slot', {n: tr.per}))}</div></div>`)).join('');
   // recipes
   const R = [
@@ -403,7 +398,7 @@ function renderTexts(){
     ['Advanced Alchemy Bench', ['CBC','PTP','PPP'], {C:'v_copper_ingot',B:'v_brewing_stand',P:'v_dark_oak_planks',T:'v_crafting_table'}, null]];
   const nm = k => k.replace(/^v_/, '').replace(/_/g, ' ');
   $('recipeGrid').innerHTML = R.map(([title, pat, key, out]) => `
-    <div class="card recipe reveal in"><h3>${title}</h3>
+    <div class="gui recipe reveal in"><h3>${title}</h3>
       <div class="craft"><div class="grid9">${pat.join('').split('').map(ch => `<div class="cell">${ch.trim() ? `<img src="${A}${key[ch]}.png" alt="${nm(key[ch])}" title="${nm(key[ch])}" loading="lazy">` : ''}</div>`).join('')}</div>
         <div class="arrow">→</div><div class="out">${out ? `<img src="${A}${out}.png" alt="${title}">` : esc(t('bench_out'))}</div></div>
       <p class="note">${Object.entries(key).map(([k, v]) => `<b>${k}</b> ${nm(v)}`).join(' · ')}</p></div>`).join('');
@@ -454,21 +449,15 @@ function renderTexts(){
 function links(){
   document.querySelectorAll('.cf-link').forEach(a => a.href = SITE.curseforge);
   document.querySelectorAll('.cf-files').forEach(a => a.href = SITE.curseforgeFiles);
-  document.querySelectorAll('.patreon-link').forEach(a => a.href = SITE.patreon);
-  document.querySelectorAll('.donate-link').forEach(a => { if (SITE.donate){ a.href = SITE.donate; a.hidden = false; } });
-  document.querySelectorAll('.donate-soon').forEach(p => p.hidden = !!SITE.donate);
-  document.querySelector('.foot .ver').textContent = 'v' + SITE.version;
+  document.querySelectorAll('.donate-link').forEach(a => { a.href = SITE.donate || SITE.patreon; });
+  document.querySelector('footer .ver').textContent = 'Potion Belt v' + SITE.version;
   const sel = $('langSel');
   sel.innerHTML = LANGS.map(l => `<option value="${l}">${I18N[l]._name}</option>`).join('');
   sel.value = lang;
-  sel.onchange = () => {
-    lang = sel.value; try { localStorage.setItem('pb-lang', lang); } catch (e) {}
-    const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
-    renderTexts();
-  };
+  sel.onchange = () => { location.href = B + (sel.value === 'en' ? '' : sel.value + '/') + location.hash; };
 }
 function navSpy(){
-  const navLinks = [...document.querySelectorAll('.nav a')];
+  const navLinks = [...document.querySelectorAll('.menu a')];
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); } }), {rootMargin: '-45% 0px -50% 0px'});
   document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
   const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); rv.unobserve(en.target); } }), {threshold: 0.15});

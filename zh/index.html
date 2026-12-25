@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Belt：从腰带直接喝药水的 Minecraft 模组</title>
+<meta name="description" content="Potion Belt 是一个 Minecraft Java 版模组：可以装药水的腰带和斜挎带、药水轮盘、快捷键、炼金工作台，腰带还会显示在角色身上。巴西制作。">
+<meta property="og:title" content="Potion Belt: Minecraft mod">
+<meta property="og:description" content="Belts and bandoliers for your potions, a potion wheel, hotkeys and an alchemy bench. Made in Brazil.">
+<meta property="og:image" content="https://the-steel-soul.github.io/potion-belt/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/potion-belt/zh/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/potion-belt/zh/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/potion-belt/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/potion-belt/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/potion-belt/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/potion-belt/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/potion-belt/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/potion-belt/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/potion-belt/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/potion-belt/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">功能</a><a href="#demo" data-i18n="nav_demo">试玩</a><a href="#wheel" data-i18n="nav_wheel">轮盘与 HUD</a>
+      <a href="#bench" data-i18n="nav_bench">工作台</a><a href="#items" data-i18n="nav_items">物品</a><a href="#recipes" data-i18n="nav_recipes">配方</a>
+      <a href="#mechanics" data-i18n="nav_mech">机制</a><a href="#config" data-i18n="nav_config">操作</a><a href="#versions" data-i18n="nav_versions">版本</a>
+      <a href="#support" data-i18n="nav_support">支持</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">语言</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<header class="capa">
+  <div class="wrap">
+    <h1>Potion Belt</h1>
+    <p class="sub" data-i18n="hero_lead">把药水挂在腰带或斜挎带上，用快捷键或轮盘瞬间喝下。三个等级、一张 2×1 的炼金工作台，腰带还会显示在角色身上，挂着你真正携带的药水。</p>
+    <div class="row">
+      <a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">在 CurseForge 下载</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">在浏览器中试玩</a>
+      <a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">支持作者</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></p>
+    <div class="hero-stage"><canvas id="ovCanvas" width="560" height="640" aria-label="Character wearing the Grandmaster belt"></canvas></div>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>3</dt><dd data-i18n="stat_tiers">个等级</dd></div>
+  <div><dt>40</dt><dd data-i18n="stat_potions">瓶药水上限</dd></div>
+  <div><dt>1.12.2 → 26.4</dt><dd data-i18n="stat_versions">Minecraft 版本</dd></div>
+</dl></div></div>
+
+<!-- FEATURES -->
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/grandmaster_alchemists_belt.png" alt=""></div><h3 data-i18n="f1_t">瞬间喝下</h3><p data-i18n="f1_d">腰带每个槽位都有自己的按键：Z、X、C、V、B。一按就从腰带上直接喝下或投掷药水。</p><div class="keys"><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="miniWheel" width="96" height="96"></canvas></div><h3 data-i18n="f2_t">药水轮盘</h3><p data-i18n="f2_d">按住 G，对准一个扇区后松开。战斗和疾跑时也能用。</p><div class="keys"><kbd>G</kbd></div></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/v_brewing_stand.png" alt=""></div><h3 data-i18n="f3_t">高级炼金工作台</h3><p data-i18n="f3_d">一张 2×1 的工作台，用来给腰带装药水。每个槽位只放一种药水。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/grandmaster_alchemists_bandolier.png" alt=""></div><h3 data-i18n="f4_t">显示在角色身上</h3><p data-i18n="f4_d">腰带或斜挎带穿在盔甲外面，携带的每瓶药水都挂在上面，走路时会摆动。</p></article>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">试玩</h2>
+    <p class="lead2" data-i18n="demo_lead">与模组相同的模型：带阴影的皮革带、金属扣、每个装满的槽位一个挂环，挂着真正的药水。拖动旋转，滚轮缩放。</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_item">物品</span> <select id="wKind"><option value="belt" data-i18n="opt_belt">腰带</option><option value="band" data-i18n="opt_band">斜挎带</option></select></label>
+      <label><span data-i18n="ctl_tier">等级</span> <select id="wTier" class="tierSel" data-mode="id"></select></label>
+      <label><span data-i18n="ctl_filled">已装</span> <input type="range" id="wFilled" min="0" max="5" value="5"><output id="wFilledV">5</output></label>
+      <label><span data-i18n="ctl_anim">动画</span> <select id="wAnim"><option value="walk" data-i18n="anim_walk">行走</option><option value="idle" data-i18n="anim_idle">站立</option><option value="sprint" data-i18n="anim_sprint">疾跑</option></select></label>
+      <label><input type="checkbox" id="wSneak"> <span data-i18n="ctl_sneak">潜行</span></label>
+      <label><input type="checkbox" id="wArmor"> <span data-i18n="ctl_armor">铁胸甲</span></label>
+      <label><input type="checkbox" id="wAnchors"> <span data-i18n="ctl_anchors">显示挂点</span></label>
+      <label><input type="checkbox" id="wSpin" checked> <span data-i18n="ctl_spin">自动旋转</span></label>
+      <button class="btn" id="wDrink" type="button" data-i18n="btn_drink">喝一瓶</button>
+    </div>
+    <div class="stage sky"><canvas id="wornCanvas" width="1160" height="660" aria-label="3D character with belt or bandolier"></canvas><div class="hint" data-i18n="drag_hint">拖动旋转</div></div>
+    <p class="note" data-i18n="demo_note">斜挎带从左肩斜挎。穿胸甲时，带子从 0.5 像素加厚到 1.15 像素，以覆盖在盔甲外面。浏览器预览使用炼金师模型，游戏中使用你的皮肤。</p>
+  </div>
+</section>
+
+<!-- WHEEL + HUD -->
+<section id="wheel" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="wheel_t">药水轮盘</h2>
+    <p class="lead2" data-i18n="wheel_lead">按住 G，对准一个扇区，松开即喝。左键也能喝；右键或在中心松开则取消。槽位和选择框来自游戏模式切换器（F3+F4），扇区之间有分隔线。</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots">槽位</span> <select id="rTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_screen">屏幕</span> <select id="rSize"><option value="480x270" data-scale="4"></option><option value="640x360" data-scale="3"></option><option value="960x540" data-scale="2"></option></select></label>
+      <button class="btn alt" id="rRefill" type="button" data-i18n="btn_refill">重新装满</button>
+    </div>
+    <div class="stage"><canvas id="wheelCanvas" width="1440" height="810" aria-label="Interactive potion wheel"></canvas><div class="hint" data-i18n="wheel_hint">把鼠标移到轮盘上，点击即可喝下</div></div>
+    <p class="note" data-i18n="wheel_note">轮盘会自动调整大小，不会挡住快捷栏、生命值和饥饿值。</p>
+
+    <h2 class="mt" id="hud" data-i18n="hud_t">HUD</h2>
+    <p class="lead2" data-i18n="hud_lead">在副手槽旁边显示一段原版快捷栏。每个槽位上方用灰色显示按键，数量显示方式与快捷栏相同，冷却使用原版物品的白色扫过效果。</p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots">槽位</span> <select id="hTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_side">位置</span> <select id="hSide"><option value="LEFT" data-i18n="side_left">左侧（默认）</option><option value="RIGHT" data-i18n="side_right">右侧</option></select></label>
+      <label><span data-i18n="ctl_scale">缩放</span> <select id="hScale"><option value="1">1.0</option><option value="0.75">0.75</option><option value="0.5">0.5</option></select></label>
+      <label><input type="checkbox" id="hEmpty" checked> <span data-i18n="ctl_empty">显示空槽</span></label>
+      <label><input type="checkbox" id="hKeys" checked> <span data-i18n="ctl_keys">显示按键</span></label>
+      <button class="btn" id="hDrink" type="button" data-i18n="btn_drink1">喝第 1 槽</button>
+    </div>
+    <div class="stage"><canvas id="hudCanvas" width="1440" height="540" aria-label="Belt HUD"></canvas></div>
+    <p class="note" data-i18n="hud_note">默认冷却：100 刻（5 秒），在 activationCooldownTicks 中设置。</p>
+  </div>
+</section>
+
+<!-- BENCH -->
+<section id="bench" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="bench_t">高级炼金工作台</h2>
+    <p class="lead2" data-i18n="bench_lead">一个 2×1 的方块。放置时右侧需要有一格空位。破坏任意一半都会移除整张工作台并掉落一个物品。</p>
+    <div class="two">
+      <div class="stage sky"><canvas id="benchCanvas" width="900" height="600" aria-label="3D alchemy bench"></canvas><div class="hint" data-i18n="drag_hint">拖动旋转</div></div>
+      <div>
+        <h3 data-i18n="bench_gui_t">工作台界面</h3>
+        <div class="ctl"><label><span data-i18n="ctl_beltsel">腰带</span> <select id="gTier" class="tierSel" data-mode="index"></select></label></div>
+        <div class="stage plain"><canvas id="guiCanvas" width="528" height="498" aria-label="Bench screen"></canvas></div>
+        <p class="note" data-i18n="bench_note">超出腰带等级的槽位会显示锁。每个槽位只放一种药水，数量不超过该等级的上限。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITEMS -->
+<section id="items" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="items_t">物品与等级</h2>
+    <p class="lead2" data-i18n="items_lead">九个图标：腰带、斜挎带和缠绕款腰带（beltStyle = LOOP），各有三个等级。颜色和像素取自 Minecraft 1.21.1 的调色板。</p>
+    <div class="ctl"><label><span data-i18n="items_bg">背景</span> <select id="itemBg"><option value="slot" data-i18n="bg_slot">物品栏槽位</option><option value="dark" data-i18n="bg_dark">深色</option><option value="light" data-i18n="bg_light">浅色</option></select></label></div>
+    <div class="items" id="itemGrid"></div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t">配方</h2>
+    <p class="lead2" data-i18n="recipes_lead">升级等级时会保留里面的一切：药水、自定义名称和附魔。</p>
+    <div class="recipes" id="recipeGrid"></div>
+  </div>
+</section>
+
+<!-- MECHANICS -->
+<section id="mechanics" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="mech_t">机制</h2>
+    <div class="two">
+      <div class="card"><h3 data-i18n="tiers_t">等级</h3><table class="stack" id="tierT"></table><p class="note" data-i18n="tiers_note">腰带放在腰带槽中（根据版本使用 Curios、Trinkets 或 Baubles）。腰带和斜挎带共用一个槽位，只能二选一。</p></div>
+      <div class="card"><h3 data-i18n="acc_t">可以放进腰带的物品</h3><div class="accepted" id="accepted"></div><p class="note" data-i18n="acc_note">只接受 potionbelt:belt_potions 标签中的物品。要接受其他模组的物品，把它们加入该标签即可（需开启 allowModdedPotionsFromTag）。</p></div>
+    </div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="gulp_t">Magic Gulp（魔法豪饮）</h3><p class="note" data-i18n="gulp_d">胸甲附魔，最高 III 级。只加快从腰带喝下的药水。可在附魔台、村民交易和下列结构的战利品中获得。</p><div class="gulp" id="gulpLv"></div>
+        <h4 data-i18n="loot_t">获取位置（概率 %）</h4><div class="scroll"><table class="stack" id="lootT"></table></div></div>
+      <div class="card"><h3 data-i18n="drink_t">喝药时</h3><ul class="list"><li data-i18n="d1">普通药水：正常饮用时间，减去 Magic Gulp 的加成。</li><li data-i18n="d2">喷溅和滞留药水：直接从腰带投掷。</li><li data-i18n="d3">牛奶桶：喝下后返还空桶。</li><li data-i18n="d4">使用后腰带进入冷却（activationCooldownTicks，100 刻）。</li><li data-i18n="d5">疾跑和战斗中都能使用（可配置）。</li><li data-i18n="d6">效果持续时间可用 durationMultiplier 调整（0.25× 到 4×）。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="config" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t">操作与配置</h2>
+    <p class="lead2" data-i18n="cfg_lead">所有设置都可以在 模组 → Potion Belt → 配置 中修改。与其他操作冲突的按键显示为红色。</p>
+    <div class="two">
+      <div class="card"><h3 data-i18n="keys_t">默认按键</h3><table class="stack" id="keysT"></table></div>
+      <div class="card"><h3 data-i18n="mode_t">选择模式</h3><table><tbody>
+        <tr><td><b>HOTKEYS</b></td><td data-i18n="m_hot">每个槽位一个按键（默认）。</td></tr><tr><td><b>WHEEL</b></td><td data-i18n="m_wheel">按住轮盘键，瞄准后松开。</td></tr><tr><td><b>BOTH</b></td><td data-i18n="m_both">两种方式同时启用。</td></tr></tbody></table></div>
+    </div>
+    <h3 class="mt-s" data-i18n="client_t">客户端配置</h3><div class="card scroll"><table class="stack" id="cfgClient"></table></div>
+    <h3 class="mt-s" data-i18n="common_t">通用配置（服务器）</h3><div class="card scroll"><table class="stack" id="cfgCommon"></table></div>
+    <details class="tech mt-s">
+      <summary data-i18n="tech_t">技术细节：模型位置</summary>
+      <p class="note" data-i18n="tech_lead">以玩家像素为单位的模型坐标（y 向下，前方为 z 负方向），与 PotionBeltCurioRenderer 一致。</p>
+      <div class="card scroll"><table class="stack" id="partsT"></table></div>
+      <div class="two mt-s">
+        <div class="card scroll"><h4 data-i18n="anchors_belt">腰带挂点</h4><table class="stack" id="waistT"></table></div>
+        <div class="card scroll"><h4 data-i18n="anchors_band">斜挎带挂点</h4><table class="stack" id="sashT"></table><p class="note" data-i18n="sash_note">带子在轴心 (0, 6, 0) 旋转 0.6 弧度（34°）。间距：3 个槽位以内为 3 像素，4 或 5 个为 2.6 像素。</p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- VERSIONS -->
+<section id="versions" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">版本与加载器</h2>
+    <p class="lead2" data-i18n="versions_lead">请选择与你的 Minecraft 版本和加载器完全对应的 JAR。</p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="v_main">主要版本</h3><p data-i18n="v_main_d">NeoForge 1.21.1，搭配 Curios API。</p></div>
+      <div class="card"><h3 data-i18n="v_ports">移植版</h3><p data-i18n="v_ports_d">Forge、NeoForge 和 Fabric，覆盖 1.16.5 到 26.4，另有 Forge 1.12.2 原型版。许多移植版仍处于 alpha 阶段。</p></div>
+      <div class="card"><h3 data-i18n="v_deps">前置模组</h3><p data-i18n="v_deps_d">Forge 和 NeoForge：Curios API。Fabric：Fabric API 和 Trinkets。Forge 1.12.2：Baubles。</p></div>
+    </div>
+    <p class="note" data-i18n="v_new">新外观（角色身上的腰带、HUD 和轮盘）将首先在 NeoForge 1.21.1 推出。</p>
+    <h3 class="mt-s" data-i18n="v_list">所有已构建的版本</h3>
+    <div class="vers" id="versList"></div>
+    <p><a class="btn cf-files" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a></p>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="sec dark">
+  <div class="wrap support-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></p>
+    <h2 data-i18n="support_t">支持这个模组</h2>
+    <p class="lead2" data-i18n="support_d">Potion Belt 免费，由巴西的一位开发者利用业余时间制作。如果它让你的冒险更好玩，捐助能帮助更新持续下去。</p>
+    <div class="row center"><a class="btn donate-link" data-i18n="support_btn" target="_blank" rel="noopener">支持作者</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">由巴西人 The Steel Soul 为全世界的玩家制作。</span></p>
+    <div class="row"><a class="btn cf-link" data-i18n="cta_download" target="_blank" rel="noopener">在 CurseForge 下载</a><a class="btn alt donate-link" data-i18n="support_btn" target="_blank" rel="noopener">支持作者</a></div>
+    <small><span data-i18n="footer_disc">非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也与其无关。</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='zh';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

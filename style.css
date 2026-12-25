@@ -140,3 +140,8 @@ footer small{display:block;color:#aeb3c6;font-size:14px;max-width:70ch}
 footer .ver{color:#aeb3c6;font-size:14px;margin-left:6px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* community block, shared with the other The Steel Soul sites */
+.btn.gold{background:#f0b12c;color:#2a1d02;border-color:#ffe08a #9a6b0a #9a6b0a #ffe08a}
+.btn.disabled{cursor:default;opacity:.85}.btn.disabled:hover{filter:none}
+.community{background:radial-gradient(ellipse at top,#4a3416 0%,var(--faixa) 70%)}

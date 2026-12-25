@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Belt: Minecraft mod for drinking potions from your belt</title>
+<meta name="description" content="Potion Belt is a Minecraft Java mod: belts and bandoliers that hold your potions, a potion wheel, hotkeys, an alchemy bench and the belt visible on your character. Made in Brazil.">
+<meta property="og:title" content="Potion Belt: Minecraft mod">
+<meta property="og:description" content="Belts and bandoliers for your potions, a potion wheel, hotkeys and an alchemy bench. Made in Brazil.">
+<meta property="og:image" content="https://joao-pedro-caristeo.github.io/potion-belt-site/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="alternate" hreflang="en" href="?lang=en"><link rel="alternate" hreflang="pt-BR" href="?lang=pt"><link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="alternate" hreflang="zh-CN" href="?lang=zh"><link rel="alternate" hreflang="de" href="?lang=de"><link rel="alternate" hreflang="fr" href="?lang=fr"><link rel="alternate" hreflang="ja" href="?lang=ja">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="36" height="36"><span>Potion Belt</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features" data-i18n="nav_features"></a><a href="#demo" data-i18n="nav_demo"></a><a href="#wheel" data-i18n="nav_wheel"></a>
+      <a href="#bench" data-i18n="nav_bench"></a><a href="#items" data-i18n="nav_items"></a><a href="#recipes" data-i18n="nav_recipes"></a>
+      <a href="#mechanics" data-i18n="nav_mech"></a><a href="#config" data-i18n="nav_config"></a><a href="#versions" data-i18n="nav_versions"></a>
+      <a href="#support" data-i18n="nav_support"></a>
+    </nav>
+    <div class="top-actions">
+      <label class="lang"><span class="sr" data-i18n="lang"></span><select id="langSel" aria-label="Language"></select></label>
+      <a class="btn gold donate-link" hidden data-i18n="donate" target="_blank" rel="noopener"></a>
+      <a class="btn cf-link" data-i18n="download" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="hero_kicker"></p>
+      <h1>Potion Belt</h1>
+      <p class="lead" data-i18n="hero_lead"></p>
+      <div class="row">
+        <a class="btn big cf-link" data-i18n="cta_download" target="_blank" rel="noopener"></a>
+        <a class="btn big alt" href="#demo" data-i18n="cta_demo"></a>
+      </div>
+      <p class="made"><span class="flag" aria-hidden="true">🇧🇷</span> <span data-i18n="made_br"></span></p>
+      <dl class="stats">
+        <div><dt>3</dt><dd data-i18n="stat_tiers"></dd></div>
+        <div><dt>40</dt><dd data-i18n="stat_potions"></dd></div>
+        <div><dt>1.12.2 → 26.4</dt><dd data-i18n="stat_versions"></dd></div>
+      </dl>
+    </div>
+    <div class="hero-stage"><canvas id="ovCanvas" width="640" height="720" aria-label="Character wearing the Grandmaster belt"></canvas></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat reveal"><div class="ico"><img src="assets/img/grandmaster_alchemists_belt.png" alt=""></div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p><div class="keys"><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd></div></article>
+    <article class="feat reveal"><div class="ico"><canvas id="miniWheel" width="96" height="96"></canvas></div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p><div class="keys"><kbd>G</kbd></div></article>
+    <article class="feat reveal"><div class="ico"><img src="assets/img/v_brewing_stand.png" alt=""></div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p></article>
+    <article class="feat reveal"><div class="ico"><img src="assets/img/grandmaster_alchemists_bandolier.png" alt=""></div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p></article>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t"></h2>
+    <p class="lead2" data-i18n="demo_lead"></p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_item"></span> <select id="wKind"><option value="belt" data-i18n="opt_belt"></option><option value="band" data-i18n="opt_band"></option></select></label>
+      <label><span data-i18n="ctl_tier"></span> <select id="wTier" class="tierSel" data-mode="id"></select></label>
+      <label><span data-i18n="ctl_filled"></span> <input type="range" id="wFilled" min="0" max="5" value="5"><output id="wFilledV">5</output></label>
+      <label><span data-i18n="ctl_anim"></span> <select id="wAnim"><option value="walk" data-i18n="anim_walk"></option><option value="idle" data-i18n="anim_idle"></option><option value="sprint" data-i18n="anim_sprint"></option></select></label>
+      <label><input type="checkbox" id="wSneak"> <span data-i18n="ctl_sneak"></span></label>
+      <label><input type="checkbox" id="wArmor"> <span data-i18n="ctl_armor"></span></label>
+      <label><input type="checkbox" id="wAnchors"> <span data-i18n="ctl_anchors"></span></label>
+      <label><input type="checkbox" id="wSpin" checked> <span data-i18n="ctl_spin"></span></label>
+      <button class="btn" id="wDrink" type="button" data-i18n="btn_drink"></button>
+    </div>
+    <div class="stage sky"><canvas id="wornCanvas" width="1160" height="660" aria-label="3D character with belt or bandolier"></canvas><div class="hint" data-i18n="drag_hint"></div></div>
+    <p class="note" data-i18n="demo_note"></p>
+  </div>
+</section>
+
+<!-- WHEEL + HUD -->
+<section id="wheel" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="wheel_t"></h2>
+    <p class="lead2" data-i18n="wheel_lead"></p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots"></span> <select id="rTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_screen"></span> <select id="rSize"><option value="480x270" data-scale="4"></option><option value="640x360" data-scale="3"></option><option value="960x540" data-scale="2"></option></select></label>
+      <button class="btn alt" id="rRefill" type="button" data-i18n="btn_refill"></button>
+    </div>
+    <div class="stage"><canvas id="wheelCanvas" width="1440" height="810" aria-label="Interactive potion wheel"></canvas><div class="hint" data-i18n="wheel_hint"></div></div>
+    <p class="note" data-i18n="wheel_note"></p>
+
+    <h2 class="mt" id="hud" data-i18n="hud_t"></h2>
+    <p class="lead2" data-i18n="hud_lead"></p>
+    <div class="ctl">
+      <label><span data-i18n="ctl_slots"></span> <select id="hTier"><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label><span data-i18n="ctl_side"></span> <select id="hSide"><option value="LEFT" data-i18n="side_left"></option><option value="RIGHT" data-i18n="side_right"></option></select></label>
+      <label><span data-i18n="ctl_scale"></span> <select id="hScale"><option value="1">1.0</option><option value="0.75">0.75</option><option value="0.5">0.5</option></select></label>
+      <label><input type="checkbox" id="hEmpty" checked> <span data-i18n="ctl_empty"></span></label>
+      <label><input type="checkbox" id="hKeys" checked> <span data-i18n="ctl_keys"></span></label>
+      <button class="btn" id="hDrink" type="button" data-i18n="btn_drink1"></button>
+    </div>
+    <div class="stage"><canvas id="hudCanvas" width="1440" height="540" aria-label="Belt HUD"></canvas></div>
+    <p class="note" data-i18n="hud_note"></p>
+  </div>
+</section>
+
+<!-- BENCH -->
+<section id="bench" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="bench_t"></h2>
+    <p class="lead2" data-i18n="bench_lead"></p>
+    <div class="two">
+      <div class="stage sky"><canvas id="benchCanvas" width="900" height="600" aria-label="3D alchemy bench"></canvas><div class="hint" data-i18n="drag_hint"></div></div>
+      <div>
+        <h3 data-i18n="bench_gui_t"></h3>
+        <div class="ctl"><label><span data-i18n="ctl_beltsel"></span> <select id="gTier" class="tierSel" data-mode="index"></select></label></div>
+        <div class="stage plain"><canvas id="guiCanvas" width="528" height="498" aria-label="Bench screen"></canvas></div>
+        <p class="note" data-i18n="bench_note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITEMS -->
+<section id="items" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="items_t"></h2>
+    <p class="lead2" data-i18n="items_lead"></p>
+    <div class="ctl"><label><span data-i18n="items_bg"></span> <select id="itemBg"><option value="slot" data-i18n="bg_slot"></option><option value="dark" data-i18n="bg_dark"></option><option value="light" data-i18n="bg_light"></option></select></label></div>
+    <div class="items" id="itemGrid"></div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section id="recipes" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t"></h2>
+    <p class="lead2" data-i18n="recipes_lead"></p>
+    <div class="recipes" id="recipeGrid"></div>
+  </div>
+</section>
+
+<!-- MECHANICS -->
+<section id="mechanics" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="mech_t"></h2>
+    <div class="two">
+      <div class="card"><h3 data-i18n="tiers_t"></h3><table class="stack" id="tierT"></table><p class="note" data-i18n="tiers_note"></p></div>
+      <div class="card"><h3 data-i18n="acc_t"></h3><div class="accepted" id="accepted"></div><p class="note" data-i18n="acc_note"></p></div>
+    </div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="gulp_t"></h3><p class="note" data-i18n="gulp_d"></p><div class="gulp" id="gulpLv"></div>
+        <h4 data-i18n="loot_t"></h4><div class="scroll"><table class="stack" id="lootT"></table></div></div>
+      <div class="card"><h3 data-i18n="drink_t"></h3><ul class="list"><li data-i18n="d1"></li><li data-i18n="d2"></li><li data-i18n="d3"></li><li data-i18n="d4"></li><li data-i18n="d5"></li><li data-i18n="d6"></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="config" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t"></h2>
+    <p class="lead2" data-i18n="cfg_lead"></p>
+    <div class="two">
+      <div class="card"><h3 data-i18n="keys_t"></h3><table class="stack" id="keysT"></table></div>
+      <div class="card"><h3 data-i18n="mode_t"></h3><table><tbody>
+        <tr><td><b>HOTKEYS</b></td><td data-i18n="m_hot"></td></tr><tr><td><b>WHEEL</b></td><td data-i18n="m_wheel"></td></tr><tr><td><b>BOTH</b></td><td data-i18n="m_both"></td></tr></tbody></table></div>
+    </div>
+    <h3 class="mt-s" data-i18n="client_t"></h3><div class="card scroll"><table class="stack" id="cfgClient"></table></div>
+    <h3 class="mt-s" data-i18n="common_t"></h3><div class="card scroll"><table class="stack" id="cfgCommon"></table></div>
+    <details class="tech mt-s">
+      <summary data-i18n="tech_t"></summary>
+      <p class="note" data-i18n="tech_lead"></p>
+      <div class="card scroll"><table class="stack" id="partsT"></table></div>
+      <div class="two mt-s">
+        <div class="card scroll"><h4 data-i18n="anchors_belt"></h4><table class="stack" id="waistT"></table></div>
+        <div class="card scroll"><h4 data-i18n="anchors_band"></h4><table class="stack" id="sashT"></table><p class="note" data-i18n="sash_note"></p></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- VERSIONS -->
+<section id="versions" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="versions_t"></h2>
+    <p class="lead2" data-i18n="versions_lead"></p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="v_main"></h3><p data-i18n="v_main_d"></p></div>
+      <div class="card"><h3 data-i18n="v_ports"></h3><p data-i18n="v_ports_d"></p></div>
+      <div class="card"><h3 data-i18n="v_deps"></h3><p data-i18n="v_deps_d"></p></div>
+    </div>
+    <p class="note" data-i18n="v_new"></p>
+    <h3 class="mt-s" data-i18n="v_list"></h3>
+    <div class="vers" id="versList"></div>
+    <p><a class="btn cf-files" target="_blank" rel="noopener" data-i18n="cta_download"></a></p>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="sec dark support">
+  <div class="wrap support-in">
+    <div class="flag-big" aria-hidden="true">🇧🇷</div>
+    <h2 data-i18n="support_t"></h2>
+    <p class="lead2" data-i18n="support_d"></p>
+    <div class="row center">
+      <a class="btn big gold donate-link" hidden data-i18n="donate" target="_blank" rel="noopener"></a>
+      <a class="btn big alt patreon-link" data-i18n="patreon" target="_blank" rel="noopener"></a>
+    </div>
+    <p class="note donate-soon" data-i18n="support_soon"></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand"><img src="assets/img/logo.png" alt="" width="28" height="28"><span>Potion Belt</span> <span class="ver"></span></div>
+    <p><span aria-hidden="true">🇧🇷</span> <span data-i18n="footer_made"></span> · the_steel_soul · <a class="cf-link" target="_blank" rel="noopener">CurseForge</a> · <a class="patreon-link" target="_blank" rel="noopener">Patreon</a></p>
+    <p class="note" data-i18n="footer_disc"></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
